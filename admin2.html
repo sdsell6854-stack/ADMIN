@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shortcut Suite – Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        .tile:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-header text-white py-6 px-4 shadow-lg">
+        <div class="container mx-auto">
+            <h1 class="text-3xl font-bold text-center">Shortcut Suite – Admin Panel</h1>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- File Upload Section -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Dashboard laden</h2>
+            <div class="flex flex-col md:flex-row gap-4">
+                <input type="file" id="fileInput" accept=".html" class="flex-1 p-3 border border-gray-300 rounded-lg">
+                <button id="loadFileBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg">
+                    Datei laden
+                </button>
+                <button id="newDashboardBtn" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg">
+                    Neues Dashboard
+                </button>
+            </div>
+        </div>
+
+        <!-- Dashboard Info Section -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Dashboard Informationen</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Dashboard Titel</label>
+                    <input type="text" id="dashboardTitle" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="z.B. Shortcut Suite – Vorhandwerker">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Dateiname</label>
+                    <input type="text" id="fileName" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="z.B. vorhandwerker">
+                </div>
+            </div>
+        </div>
+
+        <!-- Tile Editor Section -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">Kachel Editor</h2>
+                <button id="addTileBtn" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg">
+                    Kachel hinzufügen
+                </button>
+            </div>
+            
+            <!-- Tile Form -->
+            <div id="tileForm" class="border border-gray-200 rounded-lg p-4 mb-4 hidden">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Kachel bearbeiten</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Titel</label>
+                        <input type="text" id="tileTitle" class="w-full p-3 border border-gray-300 rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Icon</label>
+                        <div class="flex gap-2">
+                            <select id="tileIcon" class="flex-1 p-3 border border-gray-300 rounded-lg">
+                                <option value="">Icon auswählen...</option>
+                                <option value="fa-solid fa-folder">📁 Ordner</option>
+                                <option value="fa-solid fa-file">📄 Datei</option>
+                                <option value="fa-solid fa-envelope">✉️ E-Mail</option>
+                                <option value="fa-solid fa-phone">📞 Telefon</option>
+                                <option value="fa-solid fa-globe">🌐 Website</option>
+                                <option value="fa-solid fa-desktop">💻 Computer</option>
+                                <option value="fa-solid fa-cog">⚙️ Einstellungen</option>
+                                <option value="fa-solid fa-wrench">🔧 Werkzeuge</option>
+                                <option value="fa-solid fa-users">👥 Personen</option>
+                                <option value="fa-solid fa-user">👤 Person</option>
+                                <option value="fa-solid fa-calendar">📅 Kalender</option>
+                                <option value="fa-solid fa-clock">⏰ Uhr</option>
+                                <option value="fa-solid fa-home">🏠 Zuhause</option>
+                                <option value="fa-solid fa-building">🏢 Gebäude</option>
+                                <option value="fa-solid fa-car">🚗 Auto</option>
+                                <option value="fa-solid fa-truck">🚛 LKW</option>
+                                <option value="fa-solid fa-chart-line">📈 Diagramm</option>
+                                <option value="fa-solid fa-chart-bar">📊 Balken</option>
+                                <option value="fa-solid fa-chart-pie">🥧 Kreisdiagramm</option>
+                                <option value="fa-solid fa-calculator">🧮 Rechner</option>
+                                <option value="fa-solid fa-clipboard">📋 Zwischenablage</option>
+                                <option value="fa-solid fa-list">📝 Liste</option>
+                                <option value="fa-solid fa-check">✅ Häkchen</option>
+                                <option value="fa-solid fa-times">❌ Kreuz</option>
+                                <option value="fa-solid fa-plus">➕ Plus</option>
+                                <option value="fa-solid fa-minus">➖ Minus</option>
+                                <option value="fa-solid fa-edit">✏️ Bearbeiten</option>
+                                <option value="fa-solid fa-trash">🗑️ Papierkorb</option>
+                                <option value="fa-solid fa-save">💾 Speichern</option>
+                                <option value="fa-solid fa-download">⬇️ Download</option>
+                                <option value="fa-solid fa-upload">⬆️ Upload</option>
+                                <option value="fa-solid fa-print">🖨️ Drucken</option>
+                                <option value="fa-solid fa-search">🔍 Suchen</option>
+                                <option value="fa-solid fa-filter">🔽 Filter</option>
+                                <option value="fa-solid fa-sort">📶 Sortieren</option>
+                                <option value="fa-solid fa-sync">🔄 Synchronisieren</option>
+                                <option value="fa-solid fa-shield">🛡️ Schild</option>
+                                <option value="fa-solid fa-lock">🔒 Schloss</option>
+                                <option value="fa-solid fa-key">🔑 Schlüssel</option>
+                                <option value="fa-solid fa-eye">👁️ Auge</option>
+                                <option value="fa-solid fa-heart">❤️ Herz</option>
+                                <option value="fa-solid fa-star">⭐ Stern</option>
+                                <option value="fa-solid fa-bookmark">🔖 Lesezeichen</option>
+                                <option value="fa-solid fa-flag">🚩 Flagge</option>
+                                <option value="fa-solid fa-bell">🔔 Glocke</option>
+                                <option value="fa-solid fa-comment">💬 Kommentar</option>
+                                <option value="fa-solid fa-share">🔗 Teilen</option>
+                                <option value="fa-solid fa-link">🔗 Link</option>
+                                <option value="fa-solid fa-tools">🛠️ Werkzeuge</option>
+                                <option value="fa-solid fa-hammer">🔨 Hammer</option>
+                                <option value="fa-solid fa-screwdriver">🪛 Schraubendreher</option>
+                                <option value="fa-solid fa-cogs">⚙️ Zahnräder</option>
+                                <option value="fa-solid fa-industry">🏭 Industrie</option>
+                                <option value="fa-solid fa-factory">🏭 Fabrik</option>
+                                <option value="fa-solid fa-warehouse">🏪 Lager</option>
+                                <option value="fa-solid fa-boxes">📦 Kisten</option>
+                                <option value="fa-solid fa-hard-hat">⛑️ Helm</option>
+                                <option value="fa-solid fa-clipboard-check">✅ Checkliste</option>
+                                <option value="fa-solid fa-tasks">📋 Aufgaben</option>
+                            </select>
+                            <div id="iconPreview" class="w-12 h-12 border border-gray-300 rounded-lg flex items-center justify-center bg-gray-50">
+                                <i class="text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="isSubmenu" class="mr-2">
+                        <span class="text-sm font-medium text-gray-700">Hat Untermenü (Kachel öffnet weitere Kacheln)</span>
+                    </label>
+                </div>
+                
+                <div id="linkSection" class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Link/Pfad</label>
+                    <input type="text" id="tileLink" class="w-full p-3 border border-gray-300 rounded-lg">
+                </div>
+                
+                <!-- Submenu Section -->
+                <div id="submenuSection" class="mb-4 hidden">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="block text-sm font-medium text-gray-700">Untermenü Kacheln</label>
+                        <button type="button" id="addSubmenuTileBtn" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">
+                            + Unterkachel hinzufügen
+                        </button>
+                    </div>
+                    <div id="submenuTiles" class="space-y-2">
+                        <!-- Submenu tiles will be added here -->
+                    </div>
+                </div>
+                
+                <div class="flex gap-2">
+                    <button id="saveTileBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+                        Speichern
+                    </button>
+                    <button id="cancelEditBtn" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg">
+                        Abbrechen
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tiles List -->
+            <div id="tilesList">
+                <p class="text-gray-500 text-center py-4">Noch keine Kacheln vorhanden.</p>
+            </div>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Vorschau</h2>
+            <div id="previewGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="col-span-full text-center text-gray-500 py-8">Keine Kacheln vorhanden</div>
+            </div>
+        </div>
+
+        <!-- Export Section -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Export</h2>
+            <div class="flex gap-4">
+                <button id="exportHtmlBtn" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg">
+                    HTML herunterladen
+                </button>
+                <button id="exportJsonBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg">
+                    JSON herunterladen
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 text-gray-600">
+        <p>&copy; Denis Karameto</p>
+    </footer>
+
+    <script>
+        var dashboardData = {
+            title: "Shortcut Suite – Neues Dashboard",
+            tiles: []
+        };
+        
+        var editingIndex = -1;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Admin Panel loaded');
+            setupButtons();
+        });
+
+        function setupButtons() {
+            document.getElementById('newDashboardBtn').onclick = newDashboard;
+            document.getElementById('loadFileBtn').onclick = loadFile;
+            document.getElementById('addTileBtn').onclick = addTile;
+            document.getElementById('saveTileBtn').onclick = saveTile;
+            document.getElementById('cancelEditBtn').onclick = cancelEdit;
+            document.getElementById('exportHtmlBtn').onclick = exportHtml;
+            document.getElementById('exportJsonBtn').onclick = exportJson;
+            document.getElementById('addSubmenuTileBtn').onclick = addSubmenuTile;
+            document.getElementById('isSubmenu').onchange = toggleSubmenu;
+            document.getElementById('tileIcon').onchange = updateIconPreview;
+        }
+
+        function newDashboard() {
+            console.log('Creating new dashboard');
+            dashboardData = {
+                title: "Shortcut Suite – Neues Dashboard",
+                tiles: []
+            };
+            
+            document.getElementById('dashboardTitle').value = dashboardData.title;
+            document.getElementById('fileName').value = 'neues_dashboard';
+            
+            updateDisplay();
+            alert('Neues Dashboard erstellt!');
+        }
+
+        function loadFile() {
+            var fileInput = document.getElementById('fileInput');
+            var file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Bitte wählen Sie eine Datei aus.');
+                return;
+            }
+
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    var content = e.target.result;
+                    var parser = new DOMParser();
+                    var doc = parser.parseFromString(content, 'text/html');
+                    var dataScript = doc.getElementById('data');
+                    
+                    if (dataScript) {
+                        dashboardData = JSON.parse(dataScript.textContent);
+                        document.getElementById('dashboardTitle').value = dashboardData.title || '';
+                        
+                        var fileName = dashboardData.title ? 
+                            dashboardData.title.split('–')[1] ? dashboardData.title.split('–')[1].trim().toLowerCase().replace(/\s+/g, '_') : 'dashboard'
+                            : 'dashboard';
+                        document.getElementById('fileName').value = fileName;
+                        
+                        updateDisplay();
+                        alert('Datei erfolgreich geladen!');
+                    } else {
+                        alert('Keine Dashboard-Daten gefunden.');
+                    }
+                } catch (error) {
+                    alert('Fehler beim Laden: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function addTile() {
+            console.log('Adding tile');
+            editingIndex = -1;
+            document.getElementById('tileForm').classList.remove('hidden');
+            
+            document.getElementById('tileTitle').value = '';
+            document.getElementById('tileIcon').value = '';
+            document.getElementById('tileLink').value = '';
+            document.getElementById('isSubmenu').checked = false;
+            document.getElementById('submenuTiles').innerHTML = '';
+            toggleSubmenu();
+            updateIconPreview();
+        }
+
+        function saveTile() {
+            var title = document.getElementById('tileTitle').value.trim();
+            var icon = document.getElementById('tileIcon').value.trim();
+            var isSubmenu = document.getElementById('isSubmenu').checked;
+            
+            if (!title) {
+                alert('Bitte Titel eingeben.');
+                return;
+            }
+            
+            if (!icon) {
+                alert('Bitte Icon auswählen.');
+                return;
+            }
+            
+            var tile = {
+                title: title,
+                icon: icon,
+                type: isSubmenu ? 'menu' : 'link'
+            };
+            
+            if (isSubmenu) {
+                tile.children = collectSubmenuTiles();
+                if (tile.children.length === 0) {
+                    alert('Bitte mindestens eine Unterkachel hinzufügen.');
+                    return;
+                }
+            } else {
+                var link = document.getElementById('tileLink').value.trim();
+                if (!link) {
+                    alert('Bitte Link eingeben.');
+                    return;
+                }
+                tile.link = link;
+            }
+            
+            if (editingIndex >= 0) {
+                dashboardData.tiles[editingIndex] = tile;
+            } else {
+                dashboardData.tiles.push(tile);
+            }
+            
+            document.getElementById('tileForm').classList.add('hidden');
+            updateDisplay();
+            alert('Kachel gespeichert!');
+        }
+
+        function cancelEdit() {
+            document.getElementById('tileForm').classList.add('hidden');
+        }
+
+        function editTile(index) {
+            editingIndex = index;
+            var tile = dashboardData.tiles[index];
+            
+            document.getElementById('tileTitle').value = tile.title;
+            document.getElementById('tileIcon').value = tile.icon;
+            document.getElementById('tileLink').value = tile.link || '';
+            document.getElementById('isSubmenu').checked = tile.type === 'menu';
+            
+            // Clear and populate submenu tiles
+            document.getElementById('submenuTiles').innerHTML = '';
+            if (tile.children) {
+                for (var i = 0; i < tile.children.length; i++) {
+                    addSubmenuTile(tile.children[i]);
+                }
+            }
+            
+            toggleSubmenu();
+            updateIconPreview();
+            document.getElementById('tileForm').classList.remove('hidden');
+        }
+
+        function deleteTile(index) {
+            if (confirm('Kachel löschen?')) {
+                dashboardData.tiles.splice(index, 1);
+                updateDisplay();
+            }
+        }
+
+        function updateDisplay() {
+            updateTilesList();
+            updatePreview();
+        }
+
+        function updateTilesList() {
+            var list = document.getElementById('tilesList');
+            
+            if (!dashboardData.tiles || dashboardData.tiles.length === 0) {
+                list.innerHTML = '<p class="text-gray-500 text-center py-4">Noch keine Kacheln vorhanden.</p>';
+                return;
+            }
+            
+            var html = '';
+            for (var i = 0; i < dashboardData.tiles.length; i++) {
+                var tile = dashboardData.tiles[i];
+                html += '<div class="flex items-center justify-between p-3 border rounded-lg mb-2 bg-gray-50">';
+                html += '<div class="flex items-center">';
+                html += '<i class="' + tile.icon + '" style="color: #2563eb; margin-right: 12px;"></i>';
+                html += '<span class="font-medium">' + tile.title + '</span>';
+                html += '<span class="ml-2 text-sm text-gray-500">(' + (tile.type === 'menu' ? 'Untermenü' : 'Link') + ')</span>';
+                html += '</div>';
+                html += '<div class="flex gap-2">';
+                html += '<button onclick="editTile(' + i + ')" class="bg-blue-500 text-white px-3 py-1 rounded text-sm">Bearbeiten</button>';
+                html += '<button onclick="deleteTile(' + i + ')" class="bg-red-500 text-white px-3 py-1 rounded text-sm">Löschen</button>';
+                html += '</div>';
+                html += '</div>';
+            }
+            list.innerHTML = html;
+        }
+
+        function updatePreview() {
+            var preview = document.getElementById('previewGrid');
+            
+            if (!dashboardData.tiles || dashboardData.tiles.length === 0) {
+                preview.innerHTML = '<div class="col-span-full text-center text-gray-500 py-8">Keine Kacheln vorhanden</div>';
+                return;
+            }
+            
+            var html = '';
+            for (var i = 0; i < dashboardData.tiles.length; i++) {
+                var tile = dashboardData.tiles[i];
+                html += '<div class="bg-white rounded-lg shadow-md p-4 text-center">';
+                html += '<div class="text-3xl mb-3" style="color: #2563eb;">';
+                html += '<i class="' + tile.icon + '"></i>';
+                html += '</div>';
+                html += '<h3 class="text-sm font-semibold text-gray-800">' + tile.title + '</h3>';
+                html += '</div>';
+            }
+            preview.innerHTML = html;
+        }
+
+        function exportHtml() {
+            var fileName = document.getElementById('fileName').value.trim() || 'dashboard';
+            var html = generateDashboardHtml();
+            downloadFile(html, fileName + '.html', 'text/html');
+        }
+
+        function exportJson() {
+            var fileName = document.getElementById('fileName').value.trim() || 'dashboard';
+            var json = JSON.stringify(dashboardData, null, 2);
+            downloadFile(json, fileName + '.json', 'application/json');
+        }
+
+        function generateDashboardHtml() {
+            return 'Funktion temporär deaktiviert';
+        }
+
+        function toggleSubmenu() {
+            var isSubmenu = document.getElementById('isSubmenu').checked;
+            var linkSection = document.getElementById('linkSection');
+            var submenuSection = document.getElementById('submenuSection');
+            
+            if (isSubmenu) {
+                linkSection.classList.add('hidden');
+                submenuSection.classList.remove('hidden');
+            } else {
+                linkSection.classList.remove('hidden');
+                submenuSection.classList.add('hidden');
+            }
+        }
+
+        function updateIconPreview() {
+            var selectedIcon = document.getElementById('tileIcon').value;
+            var preview = document.getElementById('iconPreview');
+            var iconElement = preview.querySelector('i');
+            
+            if (selectedIcon) {
+                iconElement.className = selectedIcon + ' text-blue-600 text-xl';
+            } else {
+                iconElement.className = 'text-blue-600 text-xl';
+            }
+        }
+
+        function addSubmenuTile(existingTile) {
+            var container = document.getElementById('submenuTiles');
+            var div = document.createElement('div');
+            div.className = 'border border-gray-200 rounded p-3 bg-gray-50';
+            
+            var title = existingTile ? existingTile.title : '';
+            var icon = existingTile ? existingTile.icon : 'fa-solid fa-file';
+            var link = existingTile ? existingTile.link : '';
+            
+            div.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-4 gap-2">' +
+                '<input type="text" placeholder="Titel" value="' + title + '" class="submenu-title p-2 border rounded">' +
+                '<select class="submenu-icon p-2 border rounded">' +
+                '<option value="fa-solid fa-file"' + (icon === 'fa-solid fa-file' ? ' selected' : '') + '>📄 Datei</option>' +
+                '<option value="fa-solid fa-folder"' + (icon === 'fa-solid fa-folder' ? ' selected' : '') + '>📁 Ordner</option>' +
+                '<option value="fa-solid fa-envelope"' + (icon === 'fa-solid fa-envelope' ? ' selected' : '') + '>✉️ E-Mail</option>' +
+                '<option value="fa-solid fa-phone"' + (icon === 'fa-solid fa-phone' ? ' selected' : '') + '>📞 Telefon</option>' +
+                '<option value="fa-solid fa-globe"' + (icon === 'fa-solid fa-globe' ? ' selected' : '') + '>🌐 Website</option>' +
+                '<option value="fa-solid fa-desktop"' + (icon === 'fa-solid fa-desktop' ? ' selected' : '') + '>💻 Computer</option>' +
+                '<option value="fa-solid fa-wrench"' + (icon === 'fa-solid fa-wrench' ? ' selected' : '') + '>🔧 Werkzeuge</option>' +
+                '<option value="fa-solid fa-users"' + (icon === 'fa-solid fa-users' ? ' selected' : '') + '>👥 Personen</option>' +
+                '<option value="fa-solid fa-calendar"' + (icon === 'fa-solid fa-calendar' ? ' selected' : '') + '>📅 Kalender</option>' +
+                '<option value="fa-solid fa-chart-line"' + (icon === 'fa-solid fa-chart-line' ? ' selected' : '') + '>📈 Diagramm</option>' +
+                '</select>' +
+                '<input type="text" placeholder="Link/Pfad" value="' + link + '" class="submenu-link p-2 border rounded">' +
+                '<button type="button" class="remove-submenu bg-red-500 text-white px-2 rounded hover:bg-red-600">Löschen</button>' +
+                '</div>';
+            
+            div.querySelector('.remove-submenu').onclick = function() {
+                div.remove();
+            };
+            
+            container.appendChild(div);
+        }
+
+        function collectSubmenuTiles() {
+            var container = document.getElementById('submenuTiles');
+            var children = [];
+            
+            var tiles = container.children;
+            for (var i = 0; i < tiles.length; i++) {
+                var tile = tiles[i];
+                var title = tile.querySelector('.submenu-title').value.trim();
+                var icon = tile.querySelector('.submenu-icon').value;
+                var link = tile.querySelector('.submenu-link').value.trim();
+                
+                if (title && icon && link) {
+                    children.push({
+                        title: title,
+                        icon: icon,
+                        link: link,
+                        type: 'link'
+                    });
+                }
+            }
+            
+            return children;
+        }
+
+        function downloadFile(content, fileName, mimeType) {
+            var blob = new Blob([content], { type: mimeType });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
